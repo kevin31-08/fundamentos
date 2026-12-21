@@ -1,0 +1,97 @@
+EXAMEN PRÁCTICO: SOLICITUDES DE SOPORTE
+Proyecto base para Apache NetBeans — Java 17 o superior — 120 minutos — 20 puntos
+
+1. ABRIR
+Descomprima el ZIP completo. En NetBeans seleccione File > Open Project
+(Archivo > Abrir proyecto) y elija la carpeta ExamenSolicitudesNetBeans,
+que contiene build.xml y nbproject. No cree otro proyecto ni importe solo src.
+El proyecto utiliza Java con Ant. JUnit 4.13.2 y Hamcrest 1.3 están en lib:
+no necesita descargarlos ni añadirlos manualmente a Libraries.
+Requiere un JDK, no solamente un JRE. Si el JDK predeterminado es anterior a
+17, configure uno compatible antes de comenzar. El docente debe comprobar
+previamente el mismo ZIP en los equipos del laboratorio, sin internet.
+
+2. ARCHIVOS
+Source Packages / Paquetes de fuentes > ec.edu.ups.examen:
+  Solicitud.java: modelo completo. NO MODIFICAR.
+  DatosEjemplo.java: datos completos. NO MODIFICAR.
+  Main.java: demostración lista para ejecutar. NO MODIFICAR.
+  OperacionesSolicitudes.java: ÚNICO ARCHIVO QUE DEBE COMPLETAR.
+Test Packages / Paquetes de pruebas > ec.edu.ups.examen:
+  Cinco clases *Test.java y una utilidad. NO MODIFICAR.
+
+Cada método pendiente incluye su contrato, restricciones y ejemplos.
+Los códigos entre corchetes describen las listas esperadas: devuelva objetos
+Solicitud, no listas de números. No cambie firmas, paquetes ni tipos de retorno.
+Los métodos deben responder a cualquier dato válido del contrato; no escriba
+respuestas fijas para los ejemplos ni condicione el resultado a los tests.
+
+3. EJECUTAR EL MAIN
+Clic derecho en el proyecto > Run / Ejecutar, o seleccione el proyecto y F6.
+La clase principal ya está configurada. Los cinco ejemplos son independientes.
+Al inicio aparecerán cinco mensajes PENDIENTE: es el comportamiento esperado
+de la plantilla. No se requiere programar menú, entrada por teclado ni datos.
+Que el main termine no significa que todas las actividades estén resueltas.
+
+4. EJECUTAR TODAS LAS PRUEBAS
+Clic derecho en el proyecto > Test / Probar (Test Project / Probar proyecto).
+Consulte Test Results / Resultados de pruebas y la ventana Output / Salida.
+Hay 20 pruebas visibles, agrupadas por actividad. Cada prueba puede comprobar
+varios casos. El proyecto inicial COMPILA, pero sus 20 pruebas deben fallar
+porque los métodos lanzan UnsupportedOperationException. Esto no es un fallo
+de configuración ni un motivo para cambiar las pruebas.
+
+5. EJECUTAR SOLO UNA ACTIVIDAD
+En Test Packages, clic derecho en una clase *Test.java > Test File / Probar
+archivo. Ejemplo: BusquedaSecuencialTest.java comprueba la actividad 1.
+Implemente un método y repita las pruebas de su actividad antes de continuar.
+Filtrar puede reutilizar la vista ordenada: en ese caso ambas implementaciones
+deben estar completas para que las pruebas de filtrado pasen.
+
+6. INTERPRETAR RESULTADOS
+Error de compilación: el código Java no puede compilarse; resuelva la línea
+indicada antes de interpretar el resultado de las pruebas.
+UnsupportedOperationException: el método o un auxiliar sigue pendiente.
+AssertionError / Failure: el resultado no cumple una expectativa de la prueba.
+Otro Error: por ejemplo, acceso fuera de los límites o uso de null.
+Prueba aprobada: el caso comprobado coincide con lo esperado.
+No cambie datos, comparadores ni resultados esperados para obtener verde.
+Antes de entregar ejecute TODAS las pruebas, no solo la última clase editada.
+
+7. DISTRIBUCIÓN DEL DESARROLLO
+Actividad 1: búsqueda secuencial                         3 puntos
+Actividad 2: vista ordenada y desempates                 5 puntos
+Actividad 3: búsqueda binaria de biblioteca              4 puntos
+Actividad 4: filtros combinados y primeros K             5 puntos
+Actividad 5: burbuja con comparador y salida temprana     3 puntos
+TOTAL                                                  20 puntos
+
+Las pruebas visibles ayudan a verificar el contrato; pasar pruebas no acredita
+por sí solo usar el algoritmo o la API obligatorios. El docente revisará el
+código de las implementaciones. No hay demostración oral ni informe.
+Se podrán comprobar otros datos que respeten exactamente los mismos contratos.
+La rúbrica final del docente determinará el crédito parcial por desarrollo.
+
+8. CONDICIONES Y ENTREGA
+Trabajo individual, sin IA, internet, apuntes ni acceso a otros códigos.
+Solo se puede consultar el proyecto base proporcionado y sus comentarios.
+No altere pruebas, modelo, datos, main, bibliotecas ni configuración.
+Entregue la carpeta completa del proyecto en ZIP, identificada según indique
+el docente. No entregue únicamente .class o .jar. El archivo evaluado será
+src/ec/edu/ups/examen/OperacionesSolicitudes.java.
+
+9. ALTERNATIVA POR TERMINAL (SI ANT ESTÁ INSTALADO)
+Desde la carpeta del proyecto:
+  ant clean jar       Compilar y construir.
+  ant run             Ejecutar los ejemplos del main.
+  ant test            Ejecutar las 20 pruebas.
+  ant -Dtest.includes=**/BusquedaSecuencialTest.java test-single
+                      Ejecutar una sola actividad.
+NetBeans incluye su propia distribución de Ant; no es necesario instalar
+Maven ni usar comandos de terminal para rendir el examen.
+
+REFERENCIAS DE CONFIGURACIÓN (CONSULTA DEL DOCENTE ANTES DEL EXAMEN)
+Apache NetBeans, Writing JUnit Tests in NetBeans IDE:
+https://netbeans.apache.org/tutorial/main/kb/docs/java/junit-intro/
+JUnit 4.13.2, API:
+https://junit.org/junit4/javadoc/4.13.2/
